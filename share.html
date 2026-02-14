@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💕 Valentine's Surprise 💕</title>
+  <meta property="og:title" content="💕 Valentine's Surprise 💕">
+  <meta property="og:description" content="A special Valentine's message just for you! Click to open your romantic surprise...">
+  <meta property="og:image" content="https://i.imgur.com/your-image.jpg">
+  <meta property="og:url" content="https://your-domain.com/valentine">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .message {
+      color: #666;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 15px 40px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+    }
+
+    .share-section {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .share-btn {
+      background: #0088cc;
+      margin: 5px;
+    }
+
+    .share-btn:hover {
+      background: #006699;
+    }
+
+    .note {
+      color: #999;
+      font-size: 0.9em;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        margin: 10px;
+      }
+
+      h1 {
+        font-size: 2em;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="heart">💕</div>
+    <h1>Valentine's Surprise</h1>
+    <p class="message">
+      Someone special has prepared a romantic surprise just for you! 
+      Beautiful flowers and sweet messages are waiting to be discovered...
+    </p>
+    
+    <a href="flower.html" class="btn">🌹 Open Your Surprise</a>
+    
+    <div class="share-section">
+      <p style="color: #666; margin-bottom: 15px;">Share this love:</p>
+      <button class="btn share-btn" onclick="shareOnTelegram()">
+        📱 Share on Telegram
+      </button>
+      <button class="btn share-btn" onclick="copyLink()">
+        📋 Copy Link
+      </button>
+    </div>
+    
+    <p class="note">This special Valentine's message works perfectly on all devices! 💝</p>
+  </div>
+
+  <script>
+    function shareOnTelegram() {
+      const url = window.location.href;
+      const text = "💕 Someone sent you a special Valentine's surprise! Open your romantic message...";
+      const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+      window.open(telegramUrl, '_blank');
+    }
+
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('✅ Link copied! Now you can share it on Telegram or anywhere! 💕');
+      }).catch(() => {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('✅ Link copied! Now you can share it on Telegram or anywhere! 💕');
+      });
+    }
+
+    // Add some floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.innerHTML = '💕';
+      heart.style.position = 'fixed';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.top = '100%';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.color = '#ff1493';
+      heart.style.zIndex = '999';
+      heart.style.pointerEvents = 'none';
+      heart.style.animation = 'floatUp 4s ease-in-out';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    // Create floating hearts periodically
+    setInterval(createHeart, 2000);
+
+    // Add floating animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
